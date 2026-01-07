@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyler's Gift of Words | Come Near</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #c9a961;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .verse {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #d4af37;
+            border-radius: 4px;
+            font-style: italic;
+            line-height: 1.6;
+            animation: slideIn 1s ease-out;
+        }
+
+        .verse-ref {
+            text-align: right;
+            color: #d4af37;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .controls {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            background: #d4af37;
+            color: #2c1810;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .btn:hover {
+            background: #c9a961;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card-wrapper {
+            perspective: 1000px;
+            height: 400px;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%);
+            border: 3px solid #d4af37;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #4a2c1a 0%, #6b4226 100%);
+            border: 3px solid #d4af37;
+            transform: rotateY(180deg);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .baseball-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            color: #d4af37;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .card-description {
+            font-size: 1.1rem;
+            text-align: center;
+            line-height: 1.6;
+            color: #f5f5f5;
+        }
+
+        .tap-hint {
+            position: absolute;
+            bottom: 15px;
+            font-size: 0.9rem;
+            color: rgba(212, 175, 55, 0.7);
+            font-style: italic;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            color: #d4af37;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .footer-tagline {
+            color: #c9a961;
+            font-style: italic;
+        }
+
+        .download-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .controls, .tap-hint {
+                display: none;
+            }
+            
+            .card {
+                transform: none !important;
+                page-break-inside: avoid;
+            }
+            
+            .card-back {
+                transform: none;
+                display: block;
+                position: relative;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>TYLER JOHNSON</h1>
+        <div class="subtitle">Gift of Words | January JAM 2026</div>
+    </div>
+
+    <div class="verse">
+        "Do not let any unwholesome talk come out of your mouths, but only what is helpful for building others up according to their needs, that it may benefit those who listen."
+        <div class="verse-ref">— Ephesians 4:29</div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="flipAllCards()">Flip All Cards</button>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="cards-container">
+        <!-- Card 1 -->
+        <div class="card-wrapper">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-face card-front">
+                    <div class="card-number">01</div>
+                    <div class="baseball-icon">⚾</div>
+                    <div class="card-title">Kingdom Scout</div>
+                    <div class="tap-hint">Click to reveal</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-number">01</div>
+                    <div class="card-title">Kingdom Scout</div>
+                    <div class="card-description">sees the overlooked, like Jesus</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-wrapper">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-face card-front">
+                    <div class="card-number">02</div>
+                    <div class="baseball-icon">⚾</div>
+                    <div class="card-title">Courageous</div>
+                    <div class="tap-hint">Click to reveal</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-number">02</div>
+                    <div class="card-title">Courageous</div>
+                    <div class="card-description">walks into the storm</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-wrapper">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-face card-front">
+                    <div class="card-number">03</div>
+                    <div class="baseball-icon">⚾</div>
+                    <div class="card-title">Uncovers Beauty</div>
+                    <div class="tap-hint">Click to reveal</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-number">03</div>
+                    <div class="card-title">Uncovers Beauty</div>
+                    <div class="card-description">finds God's work in unexpected places</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card-wrapper">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-face card-front">
+                    <div class="card-number">04</div>
+                    <div class="baseball-icon">⚾</div>
+                    <div class="card-title">Strategic</div>
+                    <div class="tap-hint">Click to reveal</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-number">04</div>
+                    <div class="card-title">Strategic</div>
+                    <div class="card-description">empowers the unlikely</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card-wrapper">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-face card-front">
+                    <div class="card-number">05</div>
+                    <div class="baseball-icon">⚾</div>
+                    <div class="card-title">Tangible</div>
+                    <div class="tap-hint">Click to reveal</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-number">05</div>
+                    <div class="card-title">Tangible</div>
+                    <div class="card-description">conveys Jesus in authentic and real ways</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card-wrapper">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-face card-front">
+                    <div class="card-number">06</div>
+                    <div class="baseball-icon">⚾</div>
+                    <div class="card-title">Always Engaged</div>
+                    <div class="tap-hint">Click to reveal</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-number">06</div>
+                    <div class="card-title">Always Engaged</div>
+                    <div class="card-description">truly sees people</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="card-wrapper">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-face card-front">
+                    <div class="card-number">07</div>
+                    <div class="baseball-icon">⚾</div>
+                    <div class="card-title">Wins</div>
+                    <div class="tap-hint">Click to reveal</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-number">07</div>
+                    <div class="card-title">Wins</div>
+                    <div class="card-description">measured in others' success</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="card-wrapper">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-face card-front">
+                    <div class="card-number">08</div>
+                    <div class="baseball-icon">⚾</div>
+                    <div class="card-title">Faith-Filled</div>
+                    <div class="tap-hint">Click to reveal</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-number">08</div>
+                    <div class="card-title">Faith-Filled</div>
+                    <div class="card-description">trusts God's promises</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="card-wrapper">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-face card-front">
+                    <div class="card-number">09</div>
+                    <div class="baseball-icon">⚾</div>
+                    <div class="card-title">Heart</div>
+                    <div class="tap-hint">Click to reveal</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-number">09</div>
+                    <div class="card-title">Heart</div>
+                    <div class="card-description">for everyone</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="card-wrapper">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-face card-front">
+                    <div class="card-number">10</div>
+                    <div class="baseball-icon">⚾</div>
+                    <div class="card-title">On-Base</div>
+                    <div class="tap-hint">Click to reveal</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-number">10</div>
+                    <div class="card-title">On-Base</div>
+                    <div class="card-description">for eternity</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-logo">COME NEAR</div>
+        <div class="footer-tagline">Like Jesus...</div>
+    </div>
+
+    <script>
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        function flipAllCards() {
+            const cards = document.querySelectorAll('.card');
+            const allFlipped = Array.from(cards).every(card => card.classList.contains('flipped'));
+            
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    if (allFlipped) {
+                        card.classList.remove('flipped');
+                    } else {
+                        card.classList.add('flipped');
+                    }
+                }, index * 100);
+            });
+        }
+
+        // Optional: Auto-flip on scroll into view
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.querySelector('.card').classList.contains('flipped')) {
+                    setTimeout(() => {
+                        entry.target.querySelector('.card').classList.add('flipped');
+                    }, 200);
+                }
+            });
+        }, observerOptions);
+
+        // Uncomment to enable auto-flip on scroll
+        // document.querySelectorAll('.card-wrapper').forEach(wrapper => {
+        //     observer.observe(wrapper);
+        // });
+    </script>
+</body>
+</html>
